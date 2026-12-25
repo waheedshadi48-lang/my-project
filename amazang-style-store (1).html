@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمازون زون | Amazang IT Pro - متجر الإلكترونيات الاحترافي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --amzn-navy: #131921;
+            --amzn-navy-light: #232f3e;
+            --amzn-yellow: #febd69;
+            --amzn-orange: #f08804;
+            --amzn-btn: #ffd814;
+            --amzn-btn-hover: #f7ca00;
+            --amzn-buy: #ffa41c;
+            --amzn-link: #007185;
+            --bg-page: #eaeded;
+            --card-bg: #ffffff;
+            --text-main: #0f1111;
+            --text-muted: #565959;
+            --border: #d5d9d9;
+            --success: #067d62;
+            --danger: #b12704;
+            --warning: #de7921;
+            --radius: 8px;
+        }
+
+        body.dark-mode {
+            --bg-page: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --amzn-link: #38bdf8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-page); color: var(--text-main); line-height: 1.5; transition: 0.25s; }
+        .container { width: 96%; max-width: 1480px; margin: 0 auto; }
+
+        /* شريط أمازون العلوي */
+        .amzn-header { background: var(--amzn-navy); color: #fff; position: sticky; top: 0; z-index: 120; }
+        .header-main { display: flex; align-items: center; gap: 12px; padding: 8px 16px; }
+        .amzn-logo { color: #fff; text-decoration: none; font-size: 1.45rem; font-weight: 800; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid transparent; border-radius: 4px; white-space: nowrap; }
+        .amzn-logo:hover { border-color: #fff; }
+        .amzn-logo span { color: var(--amzn-yellow); }
+
+        .ship-box { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #ccc; padding: 4px 8px; border: 1px solid transparent; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+        .ship-box:hover { border-color: #fff; }
+        .ship-box strong { display: block; color: #fff; font-size: 0.85rem; }
+
+        .amzn-search { flex: 1; display: flex; height: 40px; border-radius: 6px; overflow: hidden; background: #fff; }
+        .search-cat-select { background: #e6e6e6; color: #0f1111; border: none; padding: 0 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border-left: 1px solid #cdcdcd; outline: none; }
+        .amzn-search input { flex: 1; border: none; padding: 0 14px; font-size: 0.95rem; color: #0f1111; outline: none; }
+        .search-submit { width: 48px; background: var(--amzn-yellow); border: none; color: #111; font-size: 1.05rem; cursor: pointer; }
+        .search-submit:hover { background: var(--amzn-orange); }
+
+        .header-tools { display: flex; align-items: center; gap: 6px; }
+        .tool-btn { background: transparent; color: #fff; border: 1px solid transparent; border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; position: relative; white-space: nowrap; }
+        .tool-btn:hover { border-color: #fff; }
+        .tool-badge { background: var(--amzn-orange); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 0 6px; border-radius: 99px; }
+
+        .cart-header-btn { background: transparent; color: #fff; border: 1px solid transparent; border-radius: 4px; padding: 5px 10px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; }
+        .cart-header-btn:hover { border-color: #fff; }
+        .cart-num { color: var(--amzn-orange); font-size: 1.05rem; font-weight: 800; }
+
+        /* شريط الأقسام الفرعي */
+        .subnav { background: var(--amzn-navy-light); color: #fff; padding: 6px 16px; display: flex; align-items: center; gap: 6px; overflow-x: auto; font-size: 0.86rem; }
+        .subnav-btn { background: transparent; color: #fff; border: 1px solid transparent; border-radius: 4px; padding: 4px 10px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+        .subnav-btn:hover, .subnav-btn.active { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+        /* بانر البطل بأسلوب أمازون */
+        .amzn-hero { position: relative; background: linear-gradient(180deg, #232f3e 0%, #37475a 45%, var(--bg-page) 100%); padding-bottom: 18px; }
+        .hero-banner { max-width: 1480px; margin: 0 auto; background: linear-gradient(90deg, #0f172a 0%, #1e293b 55%, #0f172a 100%); color: #fff; padding: 34px 28px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
+        .prime-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--amzn-yellow); color: #111; font-size: 0.8rem; font-weight: 800; padding: 2px 10px; border-radius: 4px; margin-bottom: 10px; }
+        .hero-banner h1 { font-size: 2.1rem; margin-bottom: 8px; }
+        .hero-banner p { color: #e2e8f0; margin-bottom: 16px; font-size: 0.98rem; }
+        .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn-amzn { background: var(--amzn-btn); color: #0f1111; border: 1px solid #fcd200; border-radius: 20px; padding: 8px 20px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-amzn:hover { background: var(--amzn-btn-hover); }
+        .btn-amzn-alt { background: var(--amzn-buy); color: #0f1111; border: 1px solid #ff8f00; border-radius: 20px; padding: 8px 20px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .hero-preview-img { width: 100%; height: 230px; object-fit: cover; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.2); }
+
+        /* شبكة البطاقات الأربع في الأعلى (أسلوب أمازون) */
+        .quad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: -36px; position: relative; z-index: 5; margin-bottom: 22px; }
+        .quad-card { background: var(--card-bg); padding: 18px; border-radius: 4px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+        .quad-card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; }
+        .quad-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .quad-thumb { cursor: pointer; }
+        .quad-thumb img { width: 100%; height: 92px; object-fit: cover; border-radius: 4px; background: #e2e8f0; }
+        .quad-thumb span { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+        .quad-link { color: var(--amzn-link); font-size: 0.88rem; font-weight: 700; text-decoration: none; cursor: pointer; background: none; border: none; text-align: right; }
+        .quad-link:hover { text-decoration: underline; color: var(--danger); }
+
+        /* شريط التحكم والترتيب */
+        .toolbar-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; padding: 12px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        .results-info { font-size: 0.92rem; font-weight: 700; }
+        .sort-wrap { display: flex; align-items: center; gap: 8px; }
+        .sort-select { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-main); font-weight: 600; cursor: pointer; }
+
+        /* شبكة المنتجات بأسلوب أمازون */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; margin-bottom: 40px; }
+        .amzn-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; padding: 14px; display: flex; flex-direction: column; position: relative; transition: 0.2s; }
+        .amzn-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.1); }
+        .card-top-actions { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
+        .mini-act-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255,255,255,0.95); color: #0f1111; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+        .mini-act-btn.active-wish { background: var(--danger); color: #fff; border-color: var(--danger); }
+        .mini-act-btn.active-comp { background: var(--amzn-orange); color: #fff; border-color: var(--amzn-orange); }
+
+        .amzn-img-box { height: 210px; background: #f7f8f8; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; position: relative; margin-bottom: 12px; }
+        .amzn-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .photo-badge { position: absolute; bottom: 8px; right: 8px; background: rgba(19,25,33,0.82); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+        .amzn-title { font-size: 0.98rem; font-weight: 700; color: var(--text-main); cursor: pointer; margin-bottom: 4px; }
+        .amzn-title:hover { color: var(--amzn-link); }
+        .amzn-rating { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--warning); font-weight: 700; margin-bottom: 6px; }
+        .amzn-rating span { color: var(--amzn-link); font-weight: 600; }
+        .deal-pill { display: inline-block; background: #cc0c39; color: #fff; font-size: 0.74rem; font-weight: 700; padding: 2px 7px; border-radius: 3px; margin-bottom: 6px; width: fit-content; }
+        .amzn-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+        .amzn-price { font-size: 1.35rem; font-weight: 800; color: var(--text-main); }
+        .amzn-old { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; }
+        .prime-delivery { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
+        .prime-delivery strong { color: var(--success); }
+
+        .card-btns { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+        .btn-add-cart { width: 100%; background: var(--amzn-btn); color: #0f1111; border: 1px solid #fcd200; border-radius: 20px; padding: 7px 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+        .btn-add-cart:hover { background: var(--amzn-btn-hover); }
+        .btn-details { width: 100%; background: transparent; color: var(--amzn-link); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+
+        /* مودال التفاصيل ومعرض الصور */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.68); z-index: 250; display: flex; align-items: center; justify-content: center; padding: 18px; opacity: 0; visibility: hidden; transition: 0.25s; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: var(--card-bg); border-radius: 8px; max-width: 900px; width: 100%; max-height: 92vh; overflow-y: auto; position: relative; padding: 24px; border: 1px solid var(--border); }
+        .modal-close { position: absolute; top: 14px; left: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-page); color: var(--text-main); cursor: pointer; z-index: 5; }
+        .detail-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; }
+        .gallery-main-wrap { position: relative; }
+        .gallery-main-img { width: 100%; height: 320px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: #f7f8f8; }
+        .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(19,25,33,0.78); color: #fff; cursor: pointer; }
+        .gal-prev { right: 10px; }
+        .gal-next { left: 10px; }
+        .gallery-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
+        .gallery-thumb { width: 72px; height: 58px; object-fit: cover; border-radius: 4px; border: 2px solid transparent; opacity: 0.7; cursor: pointer; flex-shrink: 0; }
+        .gallery-thumb.active { border-color: var(--amzn-orange); opacity: 1; }
+        .specs-list { list-style: none; margin: 12px 0 16px; font-size: 0.9rem; color: var(--text-muted); }
+        .specs-list li { margin-bottom: 6px; }
+        .specs-list i { color: var(--success); margin-left: 6px; }
+
+        /* السلة الجانبية */
+        .cart-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 200; opacity: 0; visibility: hidden; }
+        .cart-overlay.active { opacity: 1; visibility: visible; }
+        .cart-drawer { position: fixed; top: 0; left: -420px; width: 100%; max-width: 400px; height: 100vh; background: var(--card-bg); z-index: 201; display: flex; flex-direction: column; transition: 0.3s; }
+        .cart-drawer.active { left: 0; }
+        .cart-head { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cart-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .cart-item { display: flex; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+        .qty-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+        .qty-btn { width: 24px; height: 24px; border: 1px solid var(--border); background: var(--bg-page); color: var(--text-main); border-radius: 4px; cursor: pointer; font-weight: 700; }
+        .cart-foot { padding: 16px; border-top: 1px solid var(--border); background: var(--bg-page); }
+        .coupon-row { display: flex; gap: 6px; margin-bottom: 10px; }
+        .coupon-row input { flex: 1; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card-bg); color: var(--text-main); }
+        .coupon-row button { background: var(--amzn-navy); color: #fff; border: none; border-radius: 6px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+
+        .compare-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+        .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 8px; text-align: center; }
+        .compare-table img { width: 68px; height: 68px; object-fit: cover; border-radius: 4px; }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.88rem; }
+        .form-group input, .form-group select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-page); color: var(--text-main); }
+
+        .toast { position: fixed; bottom: 22px; right: 22px; background: var(--amzn-navy); color: #fff; padding: 11px 20px; border-radius: 6px; border-right: 4px solid var(--amzn-orange); font-weight: 700; opacity: 0; transform: translateY(80px); transition: 0.25s; z-index: 350; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        .amzn-footer-top { background: var(--amzn-navy-light); color: #fff; text-align: center; padding: 12px; font-weight: 700; cursor: pointer; margin-top: 24px; }
+        .amzn-footer { background: var(--amzn-navy); color: #ddd; text-align: center; padding: 24px; font-size: 0.88rem; }
+
+        @media (max-width: 820px) {
+            .hero-banner, .detail-grid { grid-template-columns: 1fr; }
+            .ship-box { display: none; }
+            .header-main { flex-wrap: wrap; }
+            .amzn-search { order: 3; width: 100%; flex: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="amzn-header">
+        <div class="header-main">
+            <a href="#" class="amzn-logo"><i class="fa-brands fa-amazon"></i> أمازون<span>زون</span></a>
+            <div class="ship-box" onclick="showToast('التوصيل إلى: 6 أكتوبر، مصر')">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>التوصيل إلى<strong>6 أكتوبر، مصر</strong></span>
+            </div>
+            <div class="amzn-search">
+                <select class="search-cat-select" id="headerCatSelect" onchange="filterByCategory(this.value)">
+                    <option value="all">الكل</option>
+                    <option value="headphones">السماعات</option>
+                    <option value="laptops">اللابتوبات</option>
+                    <option value="monitors">الشاشات</option>
+                    <option value="hardware">الهاردوير</option>
+                    <option value="networking">الشبكات</option>
+                    <option value="watches">الساعات</option>
+                    <option value="accessories">الإكسسوارات</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="ابحث في أمازون زون عن سماعات، لابتوب، شاشة...">
+                <button class="search-submit" onclick="renderProducts()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="header-tools">
+                <button class="tool-btn" id="themeToggleBtn" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
+                <button class="tool-btn" id="compareBtn" title="المقارنة"><i class="fa-solid fa-scale-balanced"></i><span class="tool-badge" id="compareCount">0</span></button>
+                <button class="tool-btn" id="ordersHistoryBtn" title="طلباتي"><i class="fa-solid fa-box"></i></button>
+                <button class="tool-btn" id="wishlistFilterBtn" title="المفضلة"><i class="fa-solid fa-heart"></i><span class="tool-badge" id="wishCount">0</span></button>
+                <button class="cart-header-btn" id="cartToggleBtn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-num" id="cartCount">0</span>
+                    <span>السلة</span>
+                </button>
+            </div>
+        </div>
+        <nav class="subnav" id="categoryFilters">
+            <button class="subnav-btn active" data-category="all">الكل (18)</button>
+            <button class="subnav-btn" data-category="headphones">سماعات 🎧</button>
+            <button class="subnav-btn" data-category="laptops">لابتوبات</button>
+            <button class="subnav-btn" data-category="monitors">شاشات</button>
+            <button class="subnav-btn" data-category="hardware">هاردوير وتخزين</button>
+            <button class="subnav-btn" data-category="networking">شبكات وسيرفرات</button>
+            <button class="subnav-btn" data-category="watches">ساعات ذكية</button>
+            <button class="subnav-btn" data-category="accessories">إكسسوارات</button>
+            <button class="subnav-btn" data-category="wishlist">قائمة الأمنيات ❤️</button>
+        </nav>
+    </header>
+
+    <section class="amzn-hero">
+        <div class="hero-banner">
+            <div>
+                <span class="prime-pill"><i class="fa-solid fa-bolt"></i> عروض اليوم السريعة 2026</span>
+                <h1>إلكترونيات وتقنية بمواصفات أصلية</h1>
+                <p>اضغط على أي منتج في أي قسم لفتح معرض الصور الكامل، المواصفات الفنية، السعر بعد الخصم، وإضافته للسلة فوراً.</p>
+                <div class="hero-cta-row">
+                    <a href="#products" class="btn-amzn">تسوق الآن</a>
+                    <button class="btn-amzn-alt" onclick="filterByCategory('headphones')"><i class="fa-solid fa-headphones"></i> عروض السماعات</button>
+                </div>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="عروض أمازون زون" class="hero-preview-img" onerror="this.src='https://placehold.co/800x450/232f3e/febd69?text=Amazang+Deals'">
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- بطاقات الأقسام الرباعية بأسلوب أمازون -->
+        <section class="quad-grid">
+            <div class="quad-card">
+                <h3>سماعات بعزل ضوضاء</h3>
+                <div class="quad-thumbs">
+                    <div class="quad-thumb" onclick="openProductModal(11)"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=Sony'"><span>Sony XM5</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(12)"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=Max'"><span>AirPods Max</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(17)"><img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=HyperX'"><span>HyperX</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(18)"><img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=Pro+2'"><span>AirPods Pro</span></div>
+                </div>
+                <button class="quad-link" onclick="filterByCategory('headphones')">عرض كل السماعات</button>
+            </div>
+
+            <div class="quad-card">
+                <h3>لابتوبات للمطورين</h3>
+                <div class="quad-thumbs">
+                    <div class="quad-thumb" onclick="openProductModal(1)"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=MacBook'"><span>MacBook Pro</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(2)"><img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=XPS'"><span>Dell XPS</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(3)"><img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=ROG'"><span>ASUS ROG</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(4)"><img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=4K'"><span>شاشات 4K</span></div>
+                </div>
+                <button class="quad-link" onclick="filterByCategory('laptops')">تصفح اللابتوبات</button>
+            </div>
+
+            <div class="quad-card">
+                <h3>هاردوير وتخزين سريع</h3>
+                <div class="quad-thumbs">
+                    <div class="quad-thumb" onclick="openProductModal(6)"><img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=RTX'"><span>RTX 4070</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(7)"><img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=SSD'"><span>NVMe 2TB</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(8)"><img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=DDR5'"><span>DDR5 RAM</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(10)"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=NAS'"><span>NAS Server</span></div>
+                </div>
+                <button class="quad-link" onclick="filterByCategory('hardware')">تصفح الهاردوير</button>
+            </div>
+
+            <div class="quad-card">
+                <h3>ساعات وإكسسوارات</h3>
+                <div class="quad-thumbs">
+                    <div class="quad-thumb" onclick="openProductModal(13)"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=Watch'"><span>Series 9</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(14)"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=Pro'"><span>Sport Pro</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(15)"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=KB'"><span>RGB Keyboard</span></div>
+                    <div class="quad-thumb" onclick="openProductModal(16)"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=400&q=80" onerror="this.src='https://placehold.co/300x200/232f3e/fff?text=Mouse'"><span>Mouse</span></div>
+                </div>
+                <button class="quad-link" onclick="filterByCategory('accessories')">تصفح الإكسسوارات</button>
+            </div>
+        </section>
+
+        <!-- شريط النتائج والترتيب -->
+        <section id="products">
+            <div class="toolbar-box">
+                <div class="results-info" id="resultsCount">عرض المنتجات</div>
+                <div class="sort-wrap">
+                    <label for="sortSelect" style="font-size:0.86rem; font-weight:700;">ترتيب حسب:</label>
+                    <select class="sort-select" id="sortSelect">
+                        <option value="default">الأكثر صلة</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="price-desc">السعر: من الأعلى للأقل</option>
+                        <option value="rating">تقييم العملاء</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+    </div>
+
+    <!-- السلة الجانبية -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-head">
+            <h3><i class="fa-solid fa-cart-shopping"></i> سلة التسوق</h3>
+            <button class="modal-close" style="position:static;" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cartItems"></div>
+        <div class="cart-foot">
+            <div class="coupon-row">
+                <input type="text" id="couponInput" placeholder="كود الخصم (TECH10)">
+                <button id="applyCouponBtn">تطبيق</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem;"><span>المجموع الفرعي:</span><span id="cartSubtotal">0 ج.م</span></div>
+            <div id="discountRow" style="display:none; justify-content:space-between; font-size:0.9rem; color:var(--success);"><span>خصم TECH10 (10%):</span><span id="cartDiscount">0 ج.م</span></div>
+            <div style="display:flex; justify-content:space-between; font-size:1.15rem; font-weight:800; margin:8px 0 12px; padding-top:8px; border-top:1px solid var(--border);"><span>الإجمالي:</span><span id="cartTotal">0 ج.م</span></div>
+            <button class="btn-add-cart" id="openCheckoutBtn">إتمام الشراء</button>
+        </div>
+    </aside>
+
+    <!-- مودال التفاصيل ومعرض الصور -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('productModal')"><i class="fa-solid fa-xmark"></i></button>
+            <div id="productModalContent"></div>
+        </div>
+    </div>
+
+    <!-- مودال المقارنة -->
+    <div class="modal-overlay" id="compareModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('compareModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3><i class="fa-solid fa-scale-balanced"></i> مقارنة المنتجات</h3>
+            <div id="compareModalContent"></div>
+        </div>
+    </div>
+
+    <!-- مودال سجل الطلبات -->
+    <div class="modal-overlay" id="ordersModal">
+        <div class="modal-box" style="max-width:650px;">
+            <button class="modal-close" onclick="closeModal('ordersModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3><i class="fa-solid fa-box"></i> طلباتي السابقة</h3>
+            <div id="ordersModalContent"></div>
+        </div>
+    </div>
+
+    <!-- مودال إتمام الطلب -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-box" style="max-width:500px;">
+            <button class="modal-close" onclick="closeModal('checkoutModal')"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="margin-bottom:14px;">تأكيد الطلب والشحن</h3>
+            <form id="checkoutForm">
+                <div class="form-group"><label>الاسم بالكامل</label><input type="text" id="custName" required placeholder="أحمد محمد"></div>
+                <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="custPhone" required placeholder="01012345678"></div>
+                <div class="form-group"><label>العنوان</label><input type="text" id="custAddress" required placeholder="6 أكتوبر، الحي المتميز"></div>
+                <div class="form-group">
+                    <label>طريقة الدفع</label>
+                    <select id="paymentMethod">
+                        <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+                        <option value="بطاقة بنكية">بطاقة بنكية / فيزا</option>
+                        <option value="محفظة إلكترونية">فودافون كاش / انستاباي</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-add-cart" style="background:var(--amzn-buy); border-color:#ff8f00;">إرسال الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">تم التنفيذ</div>
+    <div class="amzn-footer-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">العودة إلى الأعلى</div>
+    <footer class="amzn-footer">© 2026 <strong>أمازون زون (Amazang IT Pro)</strong> — واجهة تسوق مستوحاة من أمازون</footer>
+
+    <script>
+        const fallbackImg = "https://placehold.co/600x400/232f3e/febd69?text=Amazang+Product";
+
+        const products = [
+            { id: 11, name: "سماعة Sony WH-1000XM5 لاسلكية بعزل ضوضاء", category: "headphones", categoryLabel: "سماعات", price: 16200, oldPrice: 18500, rating: 4.9, reviews: 1420, stock: "متوفر في المخزون", description: "أفضل عزل للضوضاء، صوت نقي محيطي، وبطارية تعمل حتى 30 ساعة متواصلة.", specs: ["عزل ضوضاء نشط متطور", "بلوتوث 5.2 مع اتصال بجهازين", "شحن سريع 3 دقائق = 3 ساعات", "مايكروفونات نقية للمكالمات"], image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=700&q=80"] },
+            { id: 12, name: "Apple AirPods Max Wireless سماعة رأس", category: "headphones", categoryLabel: "سماعات", price: 24800, oldPrice: 27900, rating: 4.9, reviews: 890, stock: "متوفر في المخزون", description: "خامات فاخرة من الألومنيوم، صوت مكاني تفاعلي، وراحة مثالية للاستماع الطويل.", specs: ["شريحة Apple H1 في كل أذن", "صوت مكاني مع تتبع الرأس", "بطارية حتى 20 ساعة", "حافظة ذكية Smart Case"], image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=700&q=80"] },
+            { id: 17, name: "سماعة ألعاب HyperX Cloud II محيطية 7.1", category: "headphones", categoryLabel: "سماعات", price: 4200, oldPrice: 4950, rating: 4.7, reviews: 2110, stock: "متوفر في المخزون", description: "صوت محيطي 7.1 للألعاب، وسائد أذن مريحة من الميموري فوم، ومايك قابل للفصل.", specs: ["صوت محيطي افتراضي 7.1", "إطار ألومنيوم متين", "توافق مع PC و PS5 و Xbox", "عزل صوتي سلبي ممتاز"], image: "https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=700&q=80"] },
+            { id: 18, name: "Apple AirPods Pro 2 USB-C MagSafe", category: "headphones", categoryLabel: "سماعات", price: 11900, oldPrice: 13500, rating: 4.8, reviews: 3140, stock: "متبقي 4 قطع فقط", description: "سماعات داخل الأذن بعزل ضوضاء مضاعف وعلبة شحن MagSafe بمنفذ USB-C.", specs: ["شريحة Apple H2", "مقاومة للماء والغبار IP54", "حتى 30 ساعة مع علبة الشحن", "صوت مكاني مخصص"], image: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=700&q=80"] },
+            { id: 1, name: "MacBook Pro 14 M3 Pro 18GB/512GB", category: "laptops", categoryLabel: "لابتوبات", price: 78500, oldPrice: 84000, rating: 4.9, reviews: 640, stock: "متوفر في المخزون", description: "شاشة Liquid Retina XDR، معالج قوي للمونتاج والبرمجة، بطارية تدوم طوال اليوم.", specs: ["معالج Apple M3 Pro", "رام 18GB - تخزين 512GB SSD", "بطارية حتى 18 ساعة", "ضمان أبل عامين"], image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=700&q=80"] },
+            { id: 2, name: "Dell XPS 15 OLED Core i7 RTX 4050", category: "laptops", categoryLabel: "لابتوبات", price: 65000, oldPrice: 71000, rating: 4.7, reviews: 420, stock: "متوفر في المخزون", description: "تصميم أنيق بدون حواف، شاشة أوليد مبهرة، وأداء فائق للأعمال والبرمجة.", specs: ["معالج Intel Core i7 الجيل 13", "كارت شاشة RTX 4050", "شاشة 15.6 بوصة 3.5K OLED", "رام 16GB - تخزين 1TB SSD"], image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=80"] },
+            { id: 3, name: "ASUS ROG Zephyrus G14 Ryzen 9 32GB", category: "laptops", categoryLabel: "لابتوبات", price: 72000, oldPrice: 79000, rating: 4.8, reviews: 515, stock: "متبقي 3 قطع فقط", description: "لابتوب ألعاب وريندر خفيف الوزن بشاشة 165Hz وأداء تبريد ممتاز.", specs: ["معالج AMD Ryzen 9", "كارت شاشة RTX 4060 8GB", "شاشة 14 بوصة QHD+ 165Hz", "رام 32GB DDR5 - تخزين 1TB"], image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&w=700&q=80"] },
+            { id: 4, name: "شاشة Dell UltraSharp 27 4K USB-C", category: "monitors", categoryLabel: "شاشات", price: 22500, oldPrice: 26000, rating: 4.9, reviews: 780, stock: "متوفر في المخزون", description: "دقة ألوان احترافية 99% sRGB للمبرمجين والمصممين مع منفذ USB-C.", specs: ["مقاس 27 بوصة IPS Black", "دقة 4K UHD", "شحن USB-C حتى 90 واط", "حامل قابل للتعديل"], image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=700&q=80"] },
+            { id: 5, name: "شاشة LG UltraGear 34 Curved 160Hz", category: "monitors", categoryLabel: "شاشات", price: 28900, oldPrice: 32500, rating: 4.8, reviews: 390, stock: "متوفر في المخزون", description: "شاشة منحنية عريضة لتعدد المهام والألعاب بمعدل تحديث 160Hz.", specs: ["مقاس 34 بوصة UltraWide", "معدل تحديث 160Hz", "دعم HDR10 و FreeSync", "تقليل إجهاد العين"], image: "https://images.unsplash.com/photo-1585792180666-f7347c490ee2?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1585792180666-f7347c490ee2?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80"] },
+            { id: 6, name: "كارت شاشة NVIDIA RTX 4070 12GB", category: "hardware", categoryLabel: "هاردوير وتخزين", price: 36500, oldPrice: 41000, rating: 4.9, reviews: 950, stock: "متوفر في المخزون", description: "أداء خارق للذكاء الاصطناعي والريندر والألعاب بدقة 1440p و 4K.", specs: ["ذاكرة 12GB GDDR6X", "دعم DLSS 3.5", "تبريد ثلاثي المراوح", "منافذ HDMI 2.1"], image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=80"] },
+            { id: 7, name: "هارد Samsung 990 Pro 2TB NVMe SSD", category: "hardware", categoryLabel: "هاردوير وتخزين", price: 9800, oldPrice: 11500, rating: 4.9, reviews: 1840, stock: "متوفر في المخزون", description: "أسرع SSD داخلي للأنظمة والسيرفرات وقواعد البيانات الضخمة.", specs: ["قراءة حتى 7450 MB/s", "كتابة حتى 6900 MB/s", "PCIe 4.0 x4 M.2", "ضمان 5 سنوات"], image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=700&q=80"] },
+            { id: 8, name: "رام Corsair Vengeance 32GB DDR5", category: "hardware", categoryLabel: "هاردوير وتخزين", price: 6400, oldPrice: 7300, rating: 4.7, reviews: 510, stock: "متوفر في المخزون", description: "تردد عالي واستقرار ممتاز لمحطات العمل والألعاب الحديثة.", specs: ["سعة 32GB (2x16GB)", "تردد 6000MHz DDR5", "مشتت حراري ألومنيوم", "Intel XMP 3.0"], image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=700&q=80"] },
+            { id: 9, name: "راوتر ASUS Wi-Fi 6E AXE11000", category: "networking", categoryLabel: "شبكات وسيرفرات", price: 18500, oldPrice: 21000, rating: 4.8, reviews: 260, stock: "متوفر في المخزون", description: "سرعة إنترنت فائقة وثلاثي النطاق لتغطية المكاتب والشركات.", specs: ["Wi-Fi 6E ثلاثي النطاق", "حتى 11000 Mbps", "منفذ 2.5G WAN/LAN", "حماية شبكية مدمجة"], image: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80"] },
+            { id: 10, name: "وحدة تخزين شبكي NAS 4-Bay", category: "networking", categoryLabel: "شبكات وسيرفرات", price: 29500, oldPrice: 33000, rating: 4.8, reviews: 185, stock: "متوفر في المخزون", description: "سيرفر نسخ احتياطي وسحابة خاصة للشركات الصغيرة والمطورين.", specs: ["حتى 4 أقراص صلبة", "RAID 0/1/5/10", "منفذين Gigabit LAN", "وصول آمن عن بُعد"], image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=80"] },
+            { id: 13, name: "Apple Watch Series 9 GPS 45mm", category: "watches", categoryLabel: "ساعات ذكية", price: 19500, oldPrice: 21500, rating: 4.8, reviews: 1290, stock: "متوفر في المخزون", description: "تتبع دقيق للنبض والرياضة، شاشة فائقة السطوع، ومقاومة للماء.", specs: ["مقاس 45 مم ألومنيوم", "شاشة Retina Always-On", "مقاومة للماء 50 متر", "قياس الأكسجين والنبض"], image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80"] },
+            { id: 14, name: "ساعة ذكية رياضية Pro GPS AMOLED", category: "watches", categoryLabel: "ساعات ذكية", price: 6900, oldPrice: 8200, rating: 4.6, reviews: 470, stock: "متوفر في المخزون", description: "نظام GPS مدمج، تتبع النوم ومستوى الأكسجين، وشحن سريع.", specs: ["شاشة AMOLED", "بطارية حتى 14 يوماً", "+100 وضع رياضي", "مكالمات بلوتوث"], image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=80"] },
+            { id: 15, name: "كيبورد ميكانيكي RGB Red Switch", category: "accessories", categoryLabel: "إكسسوارات", price: 2850, oldPrice: 3400, rating: 4.6, reviews: 820, stock: "متوفر في المخزون", description: "مفاتيح سريعة الاستجابة مع إضاءة خلفية متعددة الألوان وتصميم مريح.", specs: ["سويتشات Red", "إضاءة RGB 18 نمط", "كابل USB-C", "هيكل ألومنيوم"], image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=700&q=80"] },
+            { id: 16, name: "ماوس لاسلكي احترافي 8000 DPI", category: "accessories", categoryLabel: "إكسسوارات", price: 1450, oldPrice: 1800, rating: 4.5, reviews: 610, stock: "متوفر في المخزون", description: "حساس بصري عالي الدقة، تصميم انسيابي مريح لليد وبطارية تدوم شهراً.", specs: ["حتى 8000 DPI", "بلوتوث + USB", "أزرار صامتة", "شحن Type-C"], image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80", gallery: ["https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=700&q=80", "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=700&q=80"] }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('amazang_cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('amazang_wishlist')) || [];
+        let compareList = JSON.parse(localStorage.getItem('amazang_compare')) || [];
+        let ordersHistory = JSON.parse(localStorage.getItem('amazang_orders')) || [];
+        let discountActive = false;
+        let currentCategory = 'all';
+        let activeModalProductId = null;
+        let activeModalGalleryIndex = 0;
+
+        const productsGrid = document.getElementById('productsGrid');
+        const resultsCount = document.getElementById('resultsCount');
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const filterBtns = document.querySelectorAll('.subnav-btn');
+        const toast = document.getElementById('toast');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+        if (localStorage.getItem('amazang_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        }
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('amazang_theme', isDark ? 'dark' : 'light');
+            themeToggleBtn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        });
+
+        function formatPrice(p) { return p.toLocaleString('ar-EG') + ' ج.م'; }
+        function calcDisc(p, o) { return Math.round(((o - p) / o) * 100); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); }
+
+        function filterByCategory(cat) {
+            currentCategory = cat;
+            document.getElementById('headerCatSelect').value = cat === 'wishlist' ? 'all' : cat;
+            filterBtns.forEach(b => b.classList.toggle('active', b.dataset.category === cat));
+            renderProducts();
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderProducts() {
+            const q = searchInput.value.trim().toLowerCase();
+            let list = products.filter(p => {
+                const matchCat = currentCategory === 'all' || (currentCategory === 'wishlist' ? wishlist.includes(p.id) : p.category === currentCategory);
+                const matchQ = p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            if (sortSelect.value === 'price-asc') list.sort((a, b) => a.price - b.price);
+            if (sortSelect.value === 'price-desc') list.sort((a, b) => b.price - a.price);
+            if (sortSelect.value === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+            resultsCount.textContent = `النتائج: ${list.length} منتج`;
+            document.getElementById('wishCount').textContent = wishlist.length;
+            document.getElementById('compareCount').textContent = compareList.length;
+
+            if (!list.length) {
+                productsGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:var(--card-bg); border-radius:6px;">لا توجد منتجات مطابقة.</div>`;
+                return;
+            }
+
+            productsGrid.innerHTML = list.map(p => {
+                const disc = calcDisc(p.price, p.oldPrice);
+                const galLen = (p.gallery && p.gallery.length) ? p.gallery.length : 1;
+                const isWish = wishlist.includes(p.id);
+                const isComp = compareList.includes(p.id);
+                return `
+                    <article class="amzn-card">
+                        <div class="card-top-actions">
+                            <button class="mini-act-btn ${isWish ? 'active-wish' : ''}" onclick="toggleWishlist(${p.id})" title="المفضلة"><i class="fa-solid fa-heart"></i></button>
+                            <button class="mini-act-btn ${isComp ? 'active-comp' : ''}" onclick="toggleCompare(${p.id})" title="مقارنة"><i class="fa-solid fa-scale-balanced"></i></button>
+                        </div>
+                        <div class="amzn-img-box" onclick="openProductModal(${p.id})">
+                            <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='${fallbackImg}';">
+                            <span class="photo-badge"><i class="fa-solid fa-images"></i> ${galLen} صور</span>
+                        </div>
+                        <h3 class="amzn-title" onclick="openProductModal(${p.id})">${p.name}</h3>
+                        <div class="amzn-rating">${p.rating} ★ <span>(${p.reviews.toLocaleString('ar-EG')})</span></div>
+                        <span class="deal-pill">خصم ${disc}%</span>
+                        <div class="amzn-price-row">
+                            <span class="amzn-price">${formatPrice(p.price)}</span>
+                            <span class="amzn-old">${formatPrice(p.oldPrice)}</span>
+                        </div>
+                        <div class="prime-delivery"><strong>توصيل سريع</strong> • ${p.stock}</div>
+                        <div class="card-btns">
+                            <button class="btn-add-cart" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+                            <button class="btn-details" onclick="openProductModal(${p.id})">معرض الصور والتفاصيل</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setModalImage(idx) {
+            const p = products.find(item => item.id === activeModalProductId);
+            if (!p) return;
+            const imgs = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
+            activeModalGalleryIndex = (idx + imgs.length) % imgs.length;
+            const main = document.getElementById('modalMainImg');
+            if (main) main.src = imgs[activeModalGalleryIndex];
+            document.querySelectorAll('.gallery-thumb').forEach((el, i) => el.classList.toggle('active', i === activeModalGalleryIndex));
+        }
+
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            activeModalProductId = id;
+            activeModalGalleryIndex = 0;
+            const imgs = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
+
+            document.getElementById('productModalContent').innerHTML = `
+                <div class="detail-grid">
+                    <div>
+                        <div class="gallery-main-wrap">
+                            <img id="modalMainImg" src="${imgs[0]}" alt="${p.name}" class="gallery-main-img" onerror="this.onerror=null; this.src='${fallbackImg}';">
+                            ${imgs.length > 1 ? `
+                                <button class="gal-nav gal-prev" onclick="setModalImage(activeModalGalleryIndex - 1)"><i class="fa-solid fa-chevron-right"></i></button>
+                                <button class="gal-nav gal-next" onclick="setModalImage(activeModalGalleryIndex + 1)"><i class="fa-solid fa-chevron-left"></i></button>
+                            ` : ''}
+                        </div>
+                        <div class="gallery-thumbs">
+                            ${imgs.map((u, i) => `<img src="${u}" class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="setModalImage(${i})" onerror="this.onerror=null; this.src='${fallbackImg}';">`).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <span style="color:var(--amzn-link); font-weight:700; font-size:0.85rem;">${p.categoryLabel}</span>
+                        <h2 style="margin:4px 0 8px; font-size:1.35rem;">${p.name}</h2>
+                        <div class="amzn-rating">${p.rating} ★ <span>(${p.reviews.toLocaleString('ar-EG')} تقييم)</span></div>
+                        <div class="amzn-price-row" style="margin:10px 0;">
+                            <span class="amzn-price">${formatPrice(p.price)}</span>
+                            <span class="amzn-old">${formatPrice(p.oldPrice)}</span>
+                        </div>
+                        <p style="color:var(--success); font-weight:700; font-size:0.9rem;">${p.stock}</p>
+                        <p style="color:var(--text-muted); font-size:0.92rem; margin-top:8px;">${p.description}</p>
+                        <ul class="specs-list">${p.specs.map(s => `<li><i class="fa-solid fa-circle-check"></i> ${s}</li>`).join('')}</ul>
+                        <button class="btn-add-cart" style="padding:10px;" onclick="addToCart(${p.id}); closeModal('productModal');">أضف إلى السلة</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function toggleWishlist(id) {
+            wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist, id];
+            localStorage.setItem('amazang_wishlist', JSON.stringify(wishlist));
+            renderProducts();
+            showToast('تم تحديث قائمة الأمنيات');
+        }
+        document.getElementById('wishlistFilterBtn').addEventListener('click', () => filterByCategory('wishlist'));
+
+        function toggleCompare(id) {
+            if (compareList.includes(id)) compareList = compareList.filter(x => x !== id);
+            else {
+                if (compareList.length >= 3) { showToast('الحد الأقصى للمقارنة 3 منتجات'); return; }
+                compareList.push(id);
+            }
+            localStorage.setItem('amazang_compare', JSON.stringify(compareList));
+            renderProducts();
+            showToast('تم تحديث قائمة المقارنة');
+        }
+
+        document.getElementById('compareBtn').addEventListener('click', () => {
+            const box = document.getElementById('compareModalContent');
+            if (!compareList.length) box.innerHTML = `<p style="padding:24px; text-align:center; color:var(--text-muted);">لا توجد منتجات في المقارنة.</p>`;
+            else {
+                const items = compareList.map(id => products.find(p => p.id === id)).filter(Boolean);
+                box.innerHTML = `<div style="overflow-x:auto;"><table class="compare-table"><thead><tr><th>البند</th>${items.map(p => `<th><img src="${p.image}" onerror="this.src='${fallbackImg}'"><br>${p.name}</th>`).join('')}</tr></thead><tbody><tr><td>السعر</td>${items.map(p => `<td><strong>${formatPrice(p.price)}</strong></td>`).join('')}</tr><tr><td>التقييم</td>${items.map(p => `<td>${p.rating} ★</td>`).join('')}</tr><tr><td>المواصفات</td>${items.map(p => `<td style="text-align:right;">${p.specs.join('<br>')}</td>`).join('')}</tr></tbody></table></div>`;
+            }
+            document.getElementById('compareModal').classList.add('active');
+        });
+
+        document.getElementById('ordersHistoryBtn').addEventListener('click', () => {
+            const box = document.getElementById('ordersModalContent');
+            box.innerHTML = !ordersHistory.length ? `<p style="padding:24px; text-align:center; color:var(--text-muted);">لا توجد طلبات سابقة.</p>` : ordersHistory.map(o => `<div style="border:1px solid var(--border); border-radius:6px; padding:12px; margin-top:10px;"><strong>طلب #${o.id}</strong> — ${o.total} (${o.date})<br><span style="font-size:0.85rem; color:var(--text-muted);">${o.name} | ${o.method}</span></div>`).join('');
+            document.getElementById('ordersModal').classList.add('active');
+        });
+
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            const ex = cart.find(x => x.id === id);
+            if (ex) ex.quantity += 1; else cart.push({ ...p, quantity: 1 });
+            saveAndRenderCart();
+            showToast(`تمت إضافة "${p.name}" إلى السلة`);
+        }
+        function updateQty(id, d) {
+            const item = cart.find(x => x.id === id);
+            if (!item) return;
+            item.quantity += d;
+            if (item.quantity <= 0) cart = cart.filter(x => x.id !== id);
+            saveAndRenderCart();
+        }
+        function removeCartItem(id) { cart = cart.filter(x => x.id !== id); saveAndRenderCart(); }
+
+        function saveAndRenderCart() {
+            localStorage.setItem('amazang_cart', JSON.stringify(cart));
+            const count = cart.reduce((s, i) => s + i.quantity, 0);
+            const sub = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+            const disc = discountActive ? Math.round(sub * 0.1) : 0;
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartSubtotal').textContent = formatPrice(sub);
+            document.getElementById('cartDiscount').textContent = '-' + formatPrice(disc);
+            document.getElementById('discountRow').style.display = discountActive && sub > 0 ? 'flex' : 'none';
+            document.getElementById('cartTotal').textContent = formatPrice(sub - disc);
+            document.getElementById('cartItems').innerHTML = !cart.length ? `<p style="text-align:center; color:var(--text-muted); margin-top:40px;">السلة فارغة</p>` : cart.map(i => `<div class="cart-item"><img src="${i.image}" onerror="this.src='${fallbackImg}'"><div style="flex:1;"><div style="font-weight:700; font-size:0.88rem;">${i.name}</div><div style="color:var(--amzn-link); font-weight:800;">${formatPrice(i.price)}</div><div class="qty-row"><button class="qty-btn" onclick="updateQty(${i.id},-1)">-</button><span>${i.quantity}</span><button class="qty-btn" onclick="updateQty(${i.id},1)">+</button><button class="qty-btn" style="margin-right:auto; color:var(--danger);" onclick="removeCartItem(${i.id})"><i class="fa-solid fa-trash"></i></button></div></div></div>`).join('');
+        }
+
+        document.getElementById('applyCouponBtn').addEventListener('click', () => {
+            if (document.getElementById('couponInput').value.trim().toUpperCase() === 'TECH10') { discountActive = true; saveAndRenderCart(); showToast('تم تفعيل خصم 10%'); }
+            else showToast('استخدم الكود TECH10');
+        });
+
+        const drawer = document.getElementById('cartDrawer'), overlay = document.getElementById('cartOverlay');
+        document.getElementById('cartToggleBtn').addEventListener('click', () => { drawer.classList.add('active'); overlay.classList.add('active'); });
+        document.getElementById('closeCartBtn').addEventListener('click', () => { drawer.classList.remove('active'); overlay.classList.remove('active'); });
+        overlay.addEventListener('click', () => { drawer.classList.remove('active'); overlay.classList.remove('active'); });
+
+        document.getElementById('openCheckoutBtn').addEventListener('click', () => {
+            if (!cart.length) { showToast('السلة فارغة'); return; }
+            drawer.classList.remove('active'); overlay.classList.remove('active');
+            document.getElementById('checkoutModal').classList.add('active');
+        });
+        document.getElementById('checkoutForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const order = { id: Math.floor(10000 + Math.random() * 90000), name: document.getElementById('custName').value, method: document.getElementById('paymentMethod').value, total: document.getElementById('cartTotal').textContent, date: new Date().toLocaleDateString('ar-EG') };
+            ordersHistory.unshift(order);
+            localStorage.setItem('amazang_orders', JSON.stringify(ordersHistory));
+            cart = []; discountActive = false; document.getElementById('checkoutForm').reset();
+            saveAndRenderCart(); closeModal('checkoutModal');
+            alert(`تم تأكيد طلبك #${order.id} بنجاح!`);
+        });
+
+        searchInput.addEventListener('input', renderProducts);
+        sortSelect.addEventListener('change', renderProducts);
+        filterBtns.forEach(b => b.addEventListener('click', () => filterByCategory(b.dataset.category)));
+
+        renderProducts();
+        saveAndRenderCart();
+    </script>
+</body>
+</html>
